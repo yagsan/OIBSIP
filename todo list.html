@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced To-Do App with Timers</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.5);
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffeb3b;
+      letter-spacing: 2px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      background: #4caf50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .btn:hover {
+      border-color: #4caf50;
+      background: transparent;
+      color: #4caf50;
+      box-shadow: 0 0 15px #4caf50;
+    }
+
+    h2 {
+      margin-top: 30px;
+      color: #ff9800;
+      border-bottom: 2px solid #ff9800;
+      padding-bottom: 5px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #1e1e2e;
+      margin: 15px 0;
+      padding: 15px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+      border: 2px solid transparent;
+      transition: 0.3s;
+    }
+
+    li:hover {
+      transform: scale(1.02);
+      border-color: #ffeb3b;
+      box-shadow: 0 0 15px #ffeb3b;
+    }
+
+    li.completed {
+      text-decoration: line-through;
+      opacity: 0.7;
+      background: #333344;
+    }
+
+    .task-buttons button {
+      margin-left: 5px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .task-buttons button:hover {
+      border-color: #ffeb3b;
+      background: transparent;
+      color: #ffeb3b;
+      box-shadow: 0 0 10px #ffeb3b;
+    }
+
+    /* Timer Box Styling */
+    .timer-box {
+      background: #2a2a3d;
+      color: #00e676;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      margin-left: 20px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+      border: 2px solid #00e676;
+      transition: 0.3s;
+    }
+
+    .timer-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00e676;
+    }
+
+    .timer-box.expired {
+      background: #ff1744;
+      color: #fff;
+      border: 2px solid #ff5252;
+      box-shadow: 0 0 15px #ff5252;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🌟 To-Do Web App with Timers 🌟</header>
+
+  <div class="container">
+    <!-- Input Row -->
+    <div class="row">
+      <input type="text" id="taskInput" placeholder="✍️ Enter a new task...">
+      <input type="number" id="timeInput" placeholder="⏳ Time (minutes)" min="1">
+      <button class="btn" onclick="addTask()">Add Task</button>
+    </div>
+
+    <!-- Pending Tasks -->
+    <h2>📌 Pending Tasks</h2>
+    <ul id="pendingList"></ul>
+
+    <!-- Completed Tasks -->
+    <h2>✅ Completed Tasks</h2>
+    <ul id="completedList"></ul>
+  </div>
+
+  <!-- Alarm Sound -->
+  <audio id="alarmSound" src="https://www.soundjay.com/buttons/beep-07.wav"></audio>
+
+  <script>
+    function addTask() {
+      const taskInput = document.getElementById("taskInput");
+      const timeInput = document.getElementById("timeInput");
+      const taskText = taskInput.value.trim();
+      const timeMinutes = parseInt(timeInput.value);
+
+      if (taskText === "" || isNaN(timeMinutes) || timeMinutes <= 0) return;
+
+      const li = document.createElement("li");
+      const timerBox = document.createElement("div");
+      timerBox.className = "timer-box";
+      li.innerHTML = `
+        <span>${taskText}</span>
+        <div class="task-buttons">
+          <button onclick="completeTask(this)">✔</button>
+          <button onclick="editTask(this)">✎</button>
+          <button onclick="deleteTask(this)">🗑</button>
+        </div>
+      `;
+      li.appendChild(timerBox);
+      document.getElementById("pendingList").appendChild(li);
+
+      startTimer(timeMinutes * 60, timerBox);
+
+      taskInput.value = "";
+      timeInput.value = "";
+    }
+
+    function startTimer(duration, display) {
+      let timer = duration;
+      const alarm = document.getElementById("alarmSound");
+
+      const interval = setInterval(() => {
+        const minutes = Math.floor(timer / 60);
+        const seconds = timer % 60;
+        display.textContent = `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+
+        if (--timer < 0) {
+          clearInterval(interval);
+          display.textContent = "⏰ Time’s Up!";
+          display.classList.add("expired");
+          alarm.play();
+        }
+      }, 1000);
+    }
+
+    function completeTask(button) {
+      const li = button.parentElement.parentElement;
+      li.classList.add("completed");
+      document.getElementById("completedList").appendChild(li);
+      button.remove();
+    }
+
+    function editTask(button) {
+      const li = button.parentElement.parentElement;
+      const span = li.querySelector("span");
+      const newTask = prompt("Edit your task:", span.textContent);
+      if (newTask) span.textContent = newTask;
+    }
+
+    function deleteTask(button) {
+      const li = button.parentElement.parentElement;
+      li.remove();
+    }
+  </script>
+
+</body>
+</html>

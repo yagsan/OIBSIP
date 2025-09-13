@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Product Landing Page</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        color: #1e293b;
+    }
+    header {
+        background-color: #f0fdf4;
+        text-align: center;
+        padding: 60px 20px;
+    }
+    header h1 {
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+    }
+    header p {
+        font-size: 1.1rem;
+        color: #475569;
+        margin-bottom: 20px;
+    }
+    .btn {
+        background-color: #16a34a;
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+    .btn:hover {
+        background-color: #15803d;
+    }
+    section {
+        padding: 50px 20px;
+        max-width: 1100px;
+        margin: auto;
+    }
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+    .feature-box {
+        text-align: center;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .feature-box img {
+        height: 60px;
+        margin-bottom: 15px;
+    }
+    .highlight {
+        background-color: #ecfccb;
+        padding: 50px 20px;
+        text-align: center;
+    }
+    footer {
+        background-color: #0f172a;
+        color: #cbd5e1;
+        text-align: center;
+        padding: 20px;
+        font-size: 0.9rem;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Productivity that Works</h1>
+    <p>Boost your workflow with the #1 task management tool.</p>
+    <button class="btn">Get Started</button>
+</header>
+
+<section>
+    <h2 style="text-align:center;">Why Choose Us?</h2>
+    <div class="features">
+        <div class="feature-box">
+            <img src="https://img.icons8.com/color/96/000000/rocket.png" alt="Speed">
+            <h3>Lightning Fast</h3>
+            <p>Organize and complete your tasks in record time.</p>
+        </div>
+        <div class="feature-box">
+            <img src="https://img.icons8.com/color/96/000000/lock.png" alt="Secure">
+            <h3>Secure & Reliable</h3>
+            <p>Your data is always safe with our encrypted platform.</p>
+        </div>
+        <div class="feature-box">
+            <img src="https://img.icons8.com/color/96/000000/multiple-devices.png" alt="Devices">
+            <h3>Works Everywhere</h3>
+            <p>Access your tasks on phone, tablet, or computer.</p>
+        </div>
+    </div>
+</section>
+
+<div class="highlight">
+    <h2>Our Global Impact</h2>
+    <p>Trusted by users in 90+ countries with 99.9% uptime.</p>
+</div>
+
+<footer>
+    &copy; 2025 My Product. All rights reserved.
+</footer>
+
+</body>
+</html>
